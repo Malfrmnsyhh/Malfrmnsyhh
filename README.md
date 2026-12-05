@@ -233,6 +233,12 @@
         </a>
         <br><b>YOLO</b>
       </td>
+      <td align="center" width="150">
+        <a href="https://github.com/Malfrmnsyhh?tab=achievements&achievement=galaxy-brain">
+          <img src="https://github.githubassets.com/images/modules/profile/achievements/galaxy-brain-default.png" width="90" alt="Galaxy Brain">
+        </a>
+        <br><b>Galaxy Brain</b>
+      </td>
     </tr>
   </table>
   <br>
