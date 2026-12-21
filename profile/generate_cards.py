@@ -35,7 +35,7 @@ W = dict(full=884, half=434, third=284, quarter=209)
 DISPLAY = "'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif"
 MONO = "'Consolas', 'SF Mono', monospace"
 
-DATA = dict(contributions="1,845", last_year="1,825", commits="964", prs="18",
+DATA = dict(contributions="1,857", last_year="1,837", commits="964", prs="18",
             repos="33", followers="12", following="6", streak=66, since="2024")
 
 CSS = """
@@ -136,7 +136,7 @@ def deco(content, kind="pop", delay=0, float_=False):
 
 def roll(x, y, s, size, fill, delay=0.25):
     s = str(s)
-    total = tw(s, size, 800)
+    total = sum(size * (0.556 if c.isdigit() else 0.32) for c in s)
     L = size * 1.15
     cid = uid("dr")
     out = (f'<clipPath id="{cid}"><rect x="{x-size*0.1:.1f}" y="{y-size*0.86:.1f}" '
@@ -144,7 +144,7 @@ def roll(x, y, s, size, fill, delay=0.25):
            f'<g clip-path="url(#{cid})">')
     cx, di = x, 0
     for ch in s:
-        cw = tw(ch, size, 800)
+        cw = size * (0.556 if ch.isdigit() else 0.32)
         if ch.isdigit():
             d = int(ch)
             strip = "".join(text(cx + cw / 2, y + (k - d) * L, k, size, fill, 800, "middle")
@@ -303,11 +303,19 @@ def stats():
     b += anim(roll(P - 4, 168, DATA["contributions"], 112, PAL["paper"]))
     b += anim(text(P, 202, "contributions, all time", 22, PAL["paper"], 700))
     b += anim(text(P, 226, f"+{DATA['last_year']} in the last 12 months", 12, "#DCD6FF", mono=True))
-    # last-12-months share bar (1,825 of 1,845)
-    bw = w - P * 2
-    b += delayed(sq(P, 248, bw, 16, 8, PAL["paper"], opacity=0.18), "fade", 0.5)
-    b += delayed(sq(P, 248, bw * 1825 / 1845, 16, 8, PAL["lime"]), "sweep", 0.6)
-    b += anim(text(P, 288, "99% of it happened in the last year", 12.5, "#DCD6FF", mono=True))
+    # monthly contributions, Jan-Dec 2026 (real calendar data): bars grow in sequence
+    months = [23, 0, 0, 3, 44, 101, 125, 66, 135, 322, 536, 467]
+    m_max = max(months)
+    cy0, ch_h = 244, 56
+    bw = (w - P * 2 - 11 * 6) / 12
+    for i, v in enumerate(months):
+        bh = max(4, v / m_max * ch_h)
+        is_max = v == m_max
+        b += delayed(sq(P + i * (bw + 6), cy0 + ch_h - bh, bw, bh, 6,
+                        PAL["lime"] if is_max else PAL["paper"],
+                        opacity=1 if is_max else 0.28), "grow", 0.55 + i * 0.04)
+        b += text(P + i * (bw + 6) + bw / 2, cy0 + ch_h + 15, "JFMAMJJASOND"[i],
+                  9, PAL["lime"] if is_max else "#DCD6FF", mono=True, anchor="middle")
     items = [("Commits", DATA["commits"]), ("Pull requests", DATA["prs"]), ("Public repos", DATA["repos"]),
              ("Followers", DATA["followers"]), ("Day streak", str(DATA["streak"])), ("Following", DATA["following"])]
     G, twd, th = 10, (w - 40 - 20) / 3, 92
@@ -328,17 +336,18 @@ def activity():
     w, h, P = W["half"], 540, 28
     b = anim(label(P, P + 14, "Streak · current", "#2E3A12"))
     b += anim(roll(P - 6, 175, str(DATA["streak"]), 150, PAL["ink"]))
-    b += anim(text(150, 118, "days", 30, PAL["ink"], 800))
-    b += anim(text(150, 146, "in a row.", 20, "#2E3A12", 700))
-    b += anim(ring(w - P - 50, 120, 46, 1.0, PAL["ink"], "#A9C94E") +
-              text(w - P - 50, 127, "66", 22, PAL["ink"], 800, "middle") +
-              label(w - P - 50, 192, "longest too", "#2E3A12", 9.5, "middle"), "pop")
+    nx = P - 6 + 2 * 150 * 0.556 + 10
+    b += anim(text(nx, 118, "days", 30, PAL["ink"], 800))
+    b += anim(text(nx, 146, "in a row.", 20, "#2E3A12", 700))
+    b += anim(ring(w - P - 50, 120, 46, 194 / 365, PAL["ink"], "#A9C94E") +
+              text(w - P - 50, 127, "53%", 22, PAL["ink"], 800, "middle") +
+              label(w - P - 50, 192, "days active", "#2E3A12", 9.5, "middle"), "pop")
     pw = tw("Always Building", 26, 800) + 36
     b += anim(sq(0, 0, pw, 48, 24, PAL["ink"]) +
               text(18, 33, "Always Building", 26, PAL["lime"], 800), "spin", P, 205)
     b += anim(label(P + pw + 14, 221, "coding personality", "#2E3A12", 9.5), "fade")
-    b += anim(text(P + pw + 14, 241, "active every day", 12, PAL["ink"], 700), "fade")
-    b += anim(text(P + pw + 14, 257, "since Oct 17", 12, PAL["ink"], 700), "fade")
+    b += anim(text(P + pw + 14, 241, "active on 194 of the", 12, PAL["ink"], 700), "fade")
+    b += anim(text(P + pw + 14, 257, "last 365 days", 12, PAL["ink"], 700), "fade")
     # heatmap-style cascade: 66 cells, one per streak day, diagonal delay
     cols, cs, gap = 15, 21, 4
     cells = ""
@@ -347,15 +356,19 @@ def activity():
         cells += delayed(sq(col * (cs + gap), row * (cs + gap), cs, cs, 5, PAL["ink"],
                             opacity=0.35 + 0.65 * (i / 65)), "pop", 0.5 + (col + row) * 0.03)
     b += f'<g transform="translate({P} 290)">{cells}</g>'
-    b += anim(text(P, 448, "Oct 17 — Dec 21, 2026 · still going", 12.5, "#2E3A12", mono=True))
-    # timeline draw
-    b += (f'<path d="M{P} 486H{w-P}" stroke="{PAL["ink"]}" stroke-width="3" stroke-linecap="round" '
-          f'pathLength="1" stroke-dasharray="1" class="draw" style="animation-delay:.8s"/>')
-    for i, fx in enumerate([0, 0.5, 1]):
-        b += delayed(f'<circle cx="{P+fx*(w-2*P):.0f}" cy="486" r="7" fill="{PAL["blue"]}" '
-                     f'stroke="{PAL["lime"]}" stroke-width="2"/>', "pop", 0.85 + i * 0.25)
-    b += anim(text(P, 516, "day 1", 10.5, "#2E3A12", mono=True))
-    b += anim(text(w - P, 516, "today", 10.5, PAL["ink"], 700, "end", mono=True))
+    # weekday rhythm (real totals, Sun-Sat): Monday is the peak
+    weekday = [226, 472, 295, 262, 142, 121, 319]
+    days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    best = weekday.index(max(weekday))
+    hw = w - P * 2
+    bw2 = (hw - 6 * 8) / 7
+    by0, bh2 = 428, 72
+    for i, v in enumerate(weekday):
+        hh = max(4, v / max(weekday) * bh2)
+        b += delayed(sq(P + i * (bw2 + 8), by0 + bh2 - hh, bw2, hh, 6, PAL["ink"],
+                        opacity=1 if i == best else 0.22), "grow", 0.9 + i * 0.05)
+        b += text(P + i * (bw2 + 8) + bw2 / 2, by0 + bh2 + 16, days[i], 9.5,
+                  PAL["ink"] if i == best else "#2E3A12", mono=True, anchor="middle")
     decor = (deco(blob(w - 30, h - 60, 110, "#FFFFFF", 0.55), "fade", 0) +
              deco(squiggle(w - 170, 28, 150, 7, PAL["ink"], 5, 3, 0.16), "fade", 0.3) +
              grain(w, h))
@@ -400,7 +413,7 @@ def history():
     b = anim(label(P, P + 14, "The last 12 months", "#3D0F21"))
     b += anim(roll(P - 5, 160, DATA["last_year"], 104, PAL["ink"]))
     b += anim(text(P, 196, "contributions in a year", 24, PAL["ink"], 800))
-    b += anim(text(P, 222, "of 1,845 all time — the breakout year", 12, "#3D0F21", mono=True))
+    b += anim(text(P, 222, "of 1,857 all time — the breakout year", 12, "#3D0F21", mono=True))
     # area chart: cumulative feel, line draws, area fades, points pop
     pts = [(P, 330), (140, 322), (230, 300), (320, 268), (w - P, 252)]
     d = f"M{pts[0][0]} {pts[0][1]}" + "".join(
@@ -421,7 +434,7 @@ def history():
                      "pop", 0.5 + i * 0.22)
     decor = (deco(blob(w - 40, 60, 120, PAL["orange"], 0.7), "fade", 0) +
              deco(sparkle(w - 52, 58, 28, PAL["blue"]), "spin", 0.3, True) + grain(w, h, 0.07))
-    card("history.svg", w, h, b, "1,825 contributions in the last 12 months", PAL["pink"], decor=decor)
+    card("history.svg", w, h, b, "1,837 contributions in the last 12 months", PAL["pink"], decor=decor)
 
 
 def focus():
