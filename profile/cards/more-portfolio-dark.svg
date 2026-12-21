@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="72" viewBox="0 0 450 72" role="img" aria-label="See the portfolio"><title>See the portfolio</title><style>
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.fade{animation:fade .8s ease-out both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.3,1.35,.5,1) both}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin .9s cubic-bezier(.2,.8,.2,1) both}
+.drift{animation:drift .9s cubic-bezier(.2,.8,.2,1) both}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .75s cubic-bezier(.2,.8,.2,1) both}
+.sweep{transform-box:fill-box;transform-origin:left;animation:sweep .9s cubic-bezier(.2,.8,.2,1) both}
+.roll{animation:roll .9s cubic-bezier(.16,1,.3,1) both}
+.draw{animation:draw .9s cubic-bezier(.45,0,.2,1) both}
+.ring{animation:ring .9s cubic-bezier(.2,.8,.2,1) both}
+.float{animation:float 7s ease-in-out infinite alternate}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+.shine{animation:shine 1.1s cubic-bezier(.4,0,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes spin{from{opacity:0;transform:rotate(-40deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes drift{from{opacity:0;transform:translate(24px,-16px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:none}}
+@keyframes roll{from{transform:translateY(var(--from))}to{transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ring{from{stroke-dashoffset:var(--p)}to{stroke-dashoffset:0}}
+@keyframes float{from{transform:translate(0,0)}to{transform:translate(6px,-8px)}}
+@keyframes pulse{0%{opacity:.6;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.6)}}
+@keyframes shine{from{transform:translateX(0)}to{transform:translateX(var(--to))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs><clipPath id="card"><path d="M28.0 0.0H406.0A28.0 28.0 0 0 1 406.0 56.0H28.0A28.0 28.0 0 0 1 28.0 0.0Z"/></clipPath></defs><g transform="translate(8 8)"><path d="M28.0 0.0H406.0A28.0 28.0 0 0 1 406.0 56.0H28.0A28.0 28.0 0 0 1 28.0 0.0Z" fill="#161616" stroke="#2A2A2A"/><g clip-path="url(#card)"></g><g class="rise" style="animation-delay:0.00s"><text x="128.6" y="34.0" font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F1EA">See the portfolio</text></g><g class="pop" style="animation-delay:0.06s"><path d="M293.4 16.0H293.4A12.0 12.0 0 0 1 293.4 40.0H293.4A12.0 12.0 0 0 1 293.4 16.0Z" fill="#4100F5"/><path d="M289.1 32.3L297.7 23.7M290.8 23.7H297.7V30.6" fill="none" stroke="#161616" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>

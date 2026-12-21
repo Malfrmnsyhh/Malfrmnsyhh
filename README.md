@@ -1,42 +1,16 @@
-<div align="center">
+<div align="center"><a href="https://malfrmnsyhh-portfolio.vercel.app/"><img src="profile/cards/hero.svg" alt="Muhammad Akmal Firmansyah, Full-Stack Developer" width="100%"></a></div>
 
-<a href="https://malfrmnsyhh-portfolio.vercel.app/">
-  <img src="profile/cards/hero.svg" alt="Muhammad Akmal Firmansyah — Full-Stack Developer" width="100%" />
-</a>
+<p align="center"><a href="https://github.com/Malfrmnsyhh"><img src="https://komarev.com/ghpvc/?username=Malfrmnsyhh&label=PROFILE%20VIEWS&color=CDF564&labelColor=121212&style=flat-square" alt="Profile views"></a></p>
 
-<img src="https://komarev.com/ghpvc/?username=Malfrmnsyhh&label=PROFILE%20VIEWS&color=CDF564&labelColor=121212&style=flat-square" alt="Profile views" />
+<div align="center"><a href="https://github.com/Malfrmnsyhh"><img src="profile/cards/stats.svg" alt="GitHub stats: 1,845 contributions all time" width="50%"></a><a href="https://github.com/Malfrmnsyhh"><img src="profile/cards/activity.svg" alt="66-day longest streak, Always Building" width="50%"></a><a href="https://github.com/Malfrmnsyhh?tab=repositories"><img src="profile/cards/languages.svg" alt="Top language: TypeScript" width="100%"></a><a href="https://github.com/Malfrmnsyhh"><img src="profile/cards/history.svg" alt="1,825 contributions in the last 12 months" width="50%"></a><a href="https://github.com/Malfrmnsyhh/DayDone"><img src="profile/cards/focus.svg" alt="Currently building DayDone" width="50%"></a><a href="https://github.com/Malfrmnsyhh?tab=repositories"><img src="profile/cards/oss.svg" alt="Public work: 33 repos, 964 commits" width="100%"></a><a href="https://malfrmnsyhh-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/now-dark.svg"><img src="profile/cards/now-light.svg" alt="What I'm doing now" width="100%"></picture></a><a href="https://www.linkedin.com/in/akmal-firmansyah-912b34329/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/experience-dark.svg"><img src="profile/cards/experience-light.svg" alt="Experience: Full Stack Intern at JTV" width="50%"></picture></a><a href="https://www.linkedin.com/in/akmal-firmansyah-912b34329/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/education-dark.svg"><img src="profile/cards/education-light.svg" alt="Education: Informatics at UPN Veteran Jawa Timur" width="50%"></picture></a><a href="https://www.linkedin.com/in/akmal-firmansyah-912b34329/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/more-linkedin-dark.svg"><img src="profile/cards/more-linkedin-light.svg" alt="Full experience on LinkedIn" width="50%"></picture></a><a href="https://malfrmnsyhh-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/more-portfolio-dark.svg"><img src="profile/cards/more-portfolio-light.svg" alt="See the portfolio" width="50%"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/h-projects-dark.svg"><img src="profile/cards/h-projects-light.svg" alt="Featured projects" width="100%"></picture><a href="https://github.com/Malfrmnsyhh/DayDone"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-daydone-dark.svg"><img src="profile/cards/project-daydone-light.svg" alt="DayDone" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh/Si-Pandu"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-sipandu-dark.svg"><img src="profile/cards/project-sipandu-light.svg" alt="Si-Pandu" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-football-dark.svg"><img src="profile/cards/project-football-light.svg" alt="Football Analytics" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh/ANN-Backpropagation-Beras-Jatim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ann-dark.svg"><img src="profile/cards/project-ann-light.svg" alt="Rice Price ANN" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh/Portfolio-Me"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-portfolio-dark.svg"><img src="profile/cards/project-portfolio-light.svg" alt="Portfolio-Me" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh/MSDCFrontend-module-dc-ops"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-dcops-dark.svg"><img src="profile/cards/project-dcops-light.svg" alt="ERP DC Ops" width="33.33%"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/h-shipped-dark.svg"><img src="profile/cards/h-shipped-light.svg" alt="Recently shipped" width="100%"></picture><a href="https://github.com/Malfrmnsyhh/Laporan-Akhir"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/repo-laporan-dark.svg"><img src="profile/cards/repo-laporan-light.svg" alt="Laporan-Akhir" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh/Portfolio-Me"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/repo-portfolio-dark.svg"><img src="profile/cards/repo-portfolio-light.svg" alt="Portfolio-Me" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh/Si-Pandu"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/repo-sipandu-dark.svg"><img src="profile/cards/repo-sipandu-light.svg" alt="Si-Pandu" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh/DayDone"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/repo-daydone-dark.svg"><img src="profile/cards/repo-daydone-light.svg" alt="DayDone" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh/MSDCFrontend-module-dc-ops"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/repo-msdc-fe-dark.svg"><img src="profile/cards/repo-msdc-fe-light.svg" alt="MSDCFrontend-dc-ops" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh/MSDCBackend-module-dc-ops"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/repo-msdc-be-dark.svg"><img src="profile/cards/repo-msdc-be-light.svg" alt="MSDCBackend-dc-ops" width="33.33%"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" alt="Tech stack" width="100%"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/h-connect-dark.svg"><img src="profile/cards/h-connect-light.svg" alt="Connect" width="100%"></picture><a href="https://malfrmnsyhh-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/social-website-dark.svg"><img src="profile/cards/social-website-light.svg" alt="Website" width="33.33%"></picture></a><a href="https://www.linkedin.com/in/akmal-firmansyah-912b34329/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/social-linkedin-dark.svg"><img src="profile/cards/social-linkedin-light.svg" alt="LinkedIn" width="33.33%"></picture></a><a href="https://github.com/Malfrmnsyhh"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/social-github-dark.svg"><img src="profile/cards/social-github-light.svg" alt="GitHub" width="33.33%"></picture></a></div>
 
-<img src="profile/cards/stats.svg" alt="GitHub stats: 1,845 contributions since 2024" width="49%" /><img src="profile/cards/streak.svg" alt="66-day contribution streak" width="49%" />
+<details>
+<summary><b>More GitHub stats</b></summary>
+<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Malfrmnsyhh&bg_color=0D1117&color=E6EDF3&line=CDF564&point=CDF564&area=true&hide_border=true">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Malfrmnsyhh&bg_color=FFFFFF&color=18181B&line=4100F5&point=4100F5&area=true&hide_border=true" alt="Contribution activity" width="100%">
+</picture>
+</details>
 
-</div>
-
-<img src="profile/cards/h-now.svg" alt="What I'm doing now" width="100%" />
-<img src="profile/cards/now.svg" alt="Current work: JTV internship, DayDone, football analytics, AI agents" width="100%" />
-
-<img src="profile/cards/h-projects.svg" alt="Featured projects" width="100%" />
-
-<div align="center">
-  <a href="https://github.com/Malfrmnsyhh/DayDone"><img src="profile/cards/project-daydone.svg" alt="DayDone" width="49%" /></a><a href="https://github.com/Malfrmnsyhh/Si-Pandu"><img src="profile/cards/project-sipandu.svg" alt="Si-Pandu" width="49%" /></a>
-  <a href="https://github.com/Malfrmnsyhh"><img src="profile/cards/project-football.svg" alt="Real-time football analytics" width="49%" /></a><a href="https://github.com/Malfrmnsyhh/ANN-Backpropagation-Beras-Jatim"><img src="profile/cards/project-ann.svg" alt="Rice price prediction" width="49%" /></a>
-</div>
-
-<img src="profile/cards/h-stack.svg" alt="Tech stack" width="100%" />
-<img src="profile/cards/stack.svg" alt="Languages, frontend, backend, data and AI, infrastructure" width="100%" />
-
-<div align="center">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Malfrmnsyhh&bg_color=0A0A0A&color=FFFFFF&line=4100F5&point=CDF564&area=true&hide_border=true" alt="Contribution activity" width="100%" />
-
-</div>
-
-<img src="profile/cards/h-connect.svg" alt="Connect" width="100%" />
-
-<div align="center">
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-malfrmnsyhh--portfolio.vercel.app-4100F5?style=flat-square&logo=vercel&logoColor=white)](https://malfrmnsyhh-portfolio.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Akmal%20Firmansyah-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/akmal-firmansyah-912b34329/)
-[![GitHub](https://img.shields.io/badge/GitHub-Malfrmnsyhh-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Malfrmnsyhh)
-
-<img src="profile/cards/footer.svg" alt="Keep learning, keep building" width="100%" />
-
-</div>
+<div align="center"><a href="https://malfrmnsyhh-portfolio.vercel.app/"><img src="profile/cards/footer.svg" alt="Let's build something together" width="100%"></a><a href="https://malfrmnsyhh-portfolio.vercel.app/"><img src="profile/cards/cta-website.svg" alt="Website" width="33.33%"></a><a href="https://www.linkedin.com/in/akmal-firmansyah-912b34329/"><img src="profile/cards/cta-linkedin.svg" alt="LinkedIn" width="33.33%"></a><a href="https://github.com/Malfrmnsyhh"><img src="profile/cards/cta-github.svg" alt="GitHub" width="33.33%"></a></div>
