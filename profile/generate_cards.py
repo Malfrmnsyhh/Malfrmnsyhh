@@ -14,6 +14,7 @@ Design language (studied from ilramdhan/ilramdhan, implemented from scratch):
   name shimmer, gentle float on hero shapes.
 Stats snapshot: 2026-12-21. Edit DATA, run: python3 profile/generate_cards.py
 """
+import json
 from html import escape
 from pathlib import Path
 
@@ -38,8 +39,25 @@ MONO = "'Consolas', 'SF Mono', monospace"
 DATA = dict(contributions="1,858", last_year="1,838", commits="964", prs="18",
             repos="33", followers="12", following="6", streak=66, since="2024")
 
-# Real daily contributions, 2025-12-31..2026-12-21 (356 days, sum 1,838)
-DAILY = [0, 0, 0, 0, 0, 0, 5, 0, 8, 0, 2, 2, 0, 0, 0, 3, 0, 3, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 2, 6, 3, 0, 0, 0, 0, 0, 2, 0, 4, 0, 0, 1, 0, 1, 7, 6, 0, 0, 0, 2, 2, 1, 5, 20, 14, 2, 1, 0, 0, 0, 0, 2, 4, 3, 0, 2, 4, 3, 15, 8, 2, 0, 0, 1, 0, 0, 10, 1, 3, 2, 11, 13, 9, 3, 2, 6, 1, 1, 2, 4, 2, 3, 0, 6, 5, 10, 5, 7, 2, 1, 1, 0, 4, 5, 8, 2, 4, 2, 0, 4, 8, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 2, 6, 2, 3, 2, 1, 1, 2, 2, 3, 3, 4, 0, 7, 3, 4, 3, 2, 1, 0, 5, 8, 9, 11, 6, 7, 3, 7, 2, 1, 0, 3, 0, 0, 6, 5, 2, 6, 2, 8, 9, 3, 0, 7, 7, 6, 9, 5, 0, 22, 2, 5, 5, 0, 0, 16, 20, 8, 15, 6, 3, 19, 0, 12, 6, 39, 5, 4, 11, 6, 9, 19, 27, 16, 38, 2, 1, 1, 2, 21, 39, 12, 16, 5, 1, 1, 22, 63, 13, 1, 1, 26, 1, 74, 32, 45, 7, 11, 18, 16, 15, 5, 27, 6, 1, 38, 1, 16, 7, 19, 22, 6, 73, 32, 40, 21, 32, 9, 3, 30, 22, 20, 11, 13, 4, 4, 3, 25, 72]
+# Live stats (profile/stats.json, refreshed daily by GitHub Actions via
+# profile/fetch_stats.py) override the snapshot defaults above.
+_STATS_FILE = Path(__file__).parent / "stats.json"
+LIVE = json.loads(_STATS_FILE.read_text()) if _STATS_FILE.exists() else {}
+for _k in ("commits", "prs", "repos", "followers", "following"):
+    if _k in LIVE:
+        DATA[_k] = f"{LIVE[_k]:,}"
+if "contributions" in LIVE:
+    DATA["contributions"] = f"{LIVE['contributions']:,}"
+if "last_year" in LIVE:
+    DATA["last_year"] = f"{LIVE['last_year']:,}"
+if "streak" in LIVE:
+    DATA["streak"] = LIVE["streak"]
+DAILY = LIVE.get("daily", [])
+DAILY_OFFSET = LIVE.get("daily_start_weekday", 3)
+MONTHLY = LIVE.get("monthly", [23, 0, 0, 3, 44, 101, 125, 66, 135, 322, 536, 468])
+WEEKDAY = LIVE.get("weekday", [226, 472, 295, 262, 142, 121, 319])
+ACTIVE_DAYS = LIVE.get("active_days", 194)
+LANGS = LIVE.get("langs", [["TypeScript", 44], ["PHP", 31], ["Python", 13], ["Java", 12]])
 
 CSS = """
 .rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
@@ -307,7 +325,7 @@ def stats():
     b += anim(text(P, 202, "contributions, all time", 22, PAL["paper"], 700))
     b += anim(text(P, 226, f"+{DATA['last_year']} in the last 12 months", 12, "#DCD6FF", mono=True))
     # monthly contributions, Jan-Dec 2026 (real calendar data): bars grow in sequence
-    months = [23, 0, 0, 3, 44, 101, 125, 66, 135, 322, 536, 467]
+    months = MONTHLY
     m_max = max(months)
     cy0, ch_h = 244, 56
     bw = (w - P * 2 - 11 * 6) / 12
@@ -342,14 +360,14 @@ def activity():
     nx = P - 6 + 2 * 150 * 0.556 + 10
     b += anim(text(nx, 118, "days", 30, PAL["ink"], 800))
     b += anim(text(nx, 146, "in a row.", 20, "#2E3A12", 700))
-    b += anim(ring(w - P - 50, 120, 46, 194 / 365, PAL["ink"], "#A9C94E") +
-              text(w - P - 50, 127, "53%", 22, PAL["ink"], 800, "middle") +
+    b += anim(ring(w - P - 50, 120, 46, ACTIVE_DAYS / 365, PAL["ink"], "#A9C94E") +
+              text(w - P - 50, 127, f"{round(ACTIVE_DAYS / 365 * 100)}%", 22, PAL["ink"], 800, "middle") +
               label(w - P - 50, 192, "days active", "#2E3A12", 9.5, "middle"), "pop")
     pw = tw("Always Building", 26, 800) + 36
     b += anim(sq(0, 0, pw, 48, 24, PAL["ink"]) +
               text(18, 33, "Always Building", 26, PAL["lime"], 800), "spin", P, 205)
     b += anim(label(P + pw + 14, 221, "coding personality", "#2E3A12", 9.5), "fade")
-    b += anim(text(P + pw + 14, 241, "active on 194 of the", 12, PAL["ink"], 700), "fade")
+    b += anim(text(P + pw + 14, 241, f"active on {ACTIVE_DAYS} of the", 12, PAL["ink"], 700), "fade")
     b += anim(text(P + pw + 14, 257, "last 365 days", 12, PAL["ink"], 700), "fade")
     # real contribution calendar: 53 weeks x 7 days, diagonal cascade
     cols, gap = 53, 2
@@ -358,7 +376,7 @@ def activity():
     dmax = max(DAILY)
     cells = ""
     for i, v in enumerate(DAILY):
-        col, row = (i + 3) // 7, (i + 3) % 7  # series starts Wed 2025-12-31
+        col, row = (i + DAILY_OFFSET) // 7, (i + DAILY_OFFSET) % 7
         op = 0.1 if v == 0 else 0.3 + 0.7 * min(1, (v / dmax) ** 0.5)
         cells += delayed(sq(col * (cs + gap), row * (cs + gap), cs, cs, 2,
                             PAL["ink"], opacity=round(op, 2)),
@@ -367,7 +385,7 @@ def activity():
     b += anim(text(P, 352, "Dec 2025 — Dec 2026 · every cell is a real day",
                    11, "#2E3A12", mono=True), "fade")
     # weekday rhythm (real totals, Sun-Sat): Monday is the peak
-    weekday = [226, 472, 295, 262, 142, 121, 319]
+    weekday = WEEKDAY
     days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
     best = weekday.index(max(weekday))
     hw = w - P * 2
@@ -387,13 +405,12 @@ def activity():
 
 def languages():
     w, h, P = W["full"], 250, 32
-    # share of top-4 language repos (7/5/2/2 of 16)
-    langs = [("TypeScript", 44, PAL["lime"]), ("PHP", 31, PAL["pink"]),
-             ("Python", 13, PAL["orange"]), ("Java", 12, PAL["teal"])]
+    colors = [PAL["lime"], PAL["pink"], PAL["orange"], PAL["teal"]]
+    langs = [(name, pct, colors[i % 4]) for i, (name, pct) in enumerate(LANGS)]
     total = sum(n for _, n, _ in langs)
     b = anim(label(P, P + 14, "Top language · by public repos", PAL["lime"]))
-    b += anim(text(P - 4, 140, "TypeScript", 88, PAL["paper"], 800))
-    b += anim(text(P + tw("TypeScript", 88, 800) + 14, 140, "44%", 40, PAL["lime"], 800), "pop")
+    b += anim(text(P - 4, 140, langs[0][0], 88, PAL["paper"], 800))
+    b += anim(text(P + tw(langs[0][0], 88, 800) + 14, 140, f"{langs[0][1]}%", 40, PAL["lime"], 800), "pop")
     by, bw, bh = h - 92, w - P * 2, 22
     cid = uid("lb")
     x, segs = 0, ""
