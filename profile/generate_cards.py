@@ -35,8 +35,11 @@ W = dict(full=884, half=434, third=284, quarter=209)
 DISPLAY = "'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif"
 MONO = "'Consolas', 'SF Mono', monospace"
 
-DATA = dict(contributions="1,857", last_year="1,837", commits="964", prs="18",
+DATA = dict(contributions="1,858", last_year="1,838", commits="964", prs="18",
             repos="33", followers="12", following="6", streak=66, since="2024")
+
+# Real daily contributions, 2025-12-31..2026-12-21 (356 days, sum 1,838)
+DAILY = [0, 0, 0, 0, 0, 0, 5, 0, 8, 0, 2, 2, 0, 0, 0, 3, 0, 3, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 2, 6, 3, 0, 0, 0, 0, 0, 2, 0, 4, 0, 0, 1, 0, 1, 7, 6, 0, 0, 0, 2, 2, 1, 5, 20, 14, 2, 1, 0, 0, 0, 0, 2, 4, 3, 0, 2, 4, 3, 15, 8, 2, 0, 0, 1, 0, 0, 10, 1, 3, 2, 11, 13, 9, 3, 2, 6, 1, 1, 2, 4, 2, 3, 0, 6, 5, 10, 5, 7, 2, 1, 1, 0, 4, 5, 8, 2, 4, 2, 0, 4, 8, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 2, 6, 2, 3, 2, 1, 1, 2, 2, 3, 3, 4, 0, 7, 3, 4, 3, 2, 1, 0, 5, 8, 9, 11, 6, 7, 3, 7, 2, 1, 0, 3, 0, 0, 6, 5, 2, 6, 2, 8, 9, 3, 0, 7, 7, 6, 9, 5, 0, 22, 2, 5, 5, 0, 0, 16, 20, 8, 15, 6, 3, 19, 0, 12, 6, 39, 5, 4, 11, 6, 9, 19, 27, 16, 38, 2, 1, 1, 2, 21, 39, 12, 16, 5, 1, 1, 22, 63, 13, 1, 1, 26, 1, 74, 32, 45, 7, 11, 18, 16, 15, 5, 27, 6, 1, 38, 1, 16, 7, 19, 22, 6, 73, 32, 40, 21, 32, 9, 3, 30, 22, 20, 11, 13, 4, 4, 3, 25, 72]
 
 CSS = """
 .rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
@@ -348,21 +351,28 @@ def activity():
     b += anim(label(P + pw + 14, 221, "coding personality", "#2E3A12", 9.5), "fade")
     b += anim(text(P + pw + 14, 241, "active on 194 of the", 12, PAL["ink"], 700), "fade")
     b += anim(text(P + pw + 14, 257, "last 365 days", 12, PAL["ink"], 700), "fade")
-    # heatmap-style cascade: 66 cells, one per streak day, diagonal delay
-    cols, cs, gap = 15, 21, 4
+    # real contribution calendar: 53 weeks x 7 days, diagonal cascade
+    cols, gap = 53, 2
+    hw = w - P * 2
+    cs = (hw - (cols - 1) * gap) / cols
+    dmax = max(DAILY)
     cells = ""
-    for i in range(DATA["streak"]):
-        col, row = i % cols, i // cols
-        cells += delayed(sq(col * (cs + gap), row * (cs + gap), cs, cs, 5, PAL["ink"],
-                            opacity=0.35 + 0.65 * (i / 65)), "pop", 0.5 + (col + row) * 0.03)
-    b += f'<g transform="translate({P} 290)">{cells}</g>'
+    for i, v in enumerate(DAILY):
+        col, row = (i + 3) // 7, (i + 3) % 7  # series starts Wed 2025-12-31
+        op = 0.1 if v == 0 else 0.3 + 0.7 * min(1, (v / dmax) ** 0.5)
+        cells += delayed(sq(col * (cs + gap), row * (cs + gap), cs, cs, 2,
+                            PAL["ink"], opacity=round(op, 2)),
+                         "pop", 0.5 + (col + row) * 0.012)
+    b += f'<g transform="translate({P} 282)">{cells}</g>'
+    b += anim(text(P, 352, "Dec 2025 — Dec 2026 · every cell is a real day",
+                   11, "#2E3A12", mono=True), "fade")
     # weekday rhythm (real totals, Sun-Sat): Monday is the peak
     weekday = [226, 472, 295, 262, 142, 121, 319]
     days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
     best = weekday.index(max(weekday))
     hw = w - P * 2
     bw2 = (hw - 6 * 8) / 7
-    by0, bh2 = 428, 72
+    by0, bh2 = 376, 118
     for i, v in enumerate(weekday):
         hh = max(4, v / max(weekday) * bh2)
         b += delayed(sq(P + i * (bw2 + 8), by0 + bh2 - hh, bw2, hh, 6, PAL["ink"],
@@ -413,7 +423,7 @@ def history():
     b = anim(label(P, P + 14, "The last 12 months", "#3D0F21"))
     b += anim(roll(P - 5, 160, DATA["last_year"], 104, PAL["ink"]))
     b += anim(text(P, 196, "contributions in a year", 24, PAL["ink"], 800))
-    b += anim(text(P, 222, "of 1,857 all time — the breakout year", 12, "#3D0F21", mono=True))
+    b += anim(text(P, 222, "of 1,858 all time — the breakout year", 12, "#3D0F21", mono=True))
     # area chart: cumulative feel, line draws, area fades, points pop
     pts = [(P, 330), (140, 322), (230, 300), (320, 268), (w - P, 252)]
     d = f"M{pts[0][0]} {pts[0][1]}" + "".join(
@@ -434,7 +444,7 @@ def history():
                      "pop", 0.5 + i * 0.22)
     decor = (deco(blob(w - 40, 60, 120, PAL["orange"], 0.7), "fade", 0) +
              deco(sparkle(w - 52, 58, 28, PAL["blue"]), "spin", 0.3, True) + grain(w, h, 0.07))
-    card("history.svg", w, h, b, "1,837 contributions in the last 12 months", PAL["pink"], decor=decor)
+    card("history.svg", w, h, b, "1,838 contributions in the last 12 months", PAL["pink"], decor=decor)
 
 
 def focus():
