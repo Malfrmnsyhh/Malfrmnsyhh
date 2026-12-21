@@ -6,8 +6,7 @@
 
 <img src="https://komarev.com/ghpvc/?username=Malfrmnsyhh&label=PROFILE%20VIEWS&color=CDF564&labelColor=121212&style=flat-square" alt="Profile views" />
 
-<img src="profile/cards/stats.svg" alt="GitHub stats: 1,845 contributions since 2024" width="49%" />
-<img src="profile/cards/streak.svg" alt="66-day contribution streak" width="49%" />
+<img src="profile/cards/stats.svg" alt="GitHub stats: 1,845 contributions since 2024" width="49%" /><img src="profile/cards/streak.svg" alt="66-day contribution streak" width="49%" />
 
 </div>
 
@@ -17,10 +16,8 @@
 <img src="profile/cards/h-projects.svg" alt="Featured projects" width="100%" />
 
 <div align="center">
-  <a href="https://github.com/Malfrmnsyhh/DayDone"><img src="profile/cards/project-daydone.svg" alt="DayDone" width="49%" /></a>
-  <a href="https://github.com/Malfrmnsyhh/Si-Pandu"><img src="profile/cards/project-sipandu.svg" alt="Si-Pandu" width="49%" /></a>
-  <a href="https://github.com/Malfrmnsyhh"><img src="profile/cards/project-football.svg" alt="Real-time football analytics" width="49%" /></a>
-  <a href="https://github.com/Malfrmnsyhh/ANN-Backpropagation-Beras-Jatim"><img src="profile/cards/project-ann.svg" alt="Rice price prediction" width="49%" /></a>
+  <a href="https://github.com/Malfrmnsyhh/DayDone"><img src="profile/cards/project-daydone.svg" alt="DayDone" width="49%" /></a><a href="https://github.com/Malfrmnsyhh/Si-Pandu"><img src="profile/cards/project-sipandu.svg" alt="Si-Pandu" width="49%" /></a>
+  <a href="https://github.com/Malfrmnsyhh"><img src="profile/cards/project-football.svg" alt="Real-time football analytics" width="49%" /></a><a href="https://github.com/Malfrmnsyhh/ANN-Backpropagation-Beras-Jatim"><img src="profile/cards/project-ann.svg" alt="Rice price prediction" width="49%" /></a>
 </div>
 
 <img src="profile/cards/h-stack.svg" alt="Tech stack" width="100%" />
