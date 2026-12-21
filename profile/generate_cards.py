@@ -387,12 +387,13 @@ def activity():
 
 def languages():
     w, h, P = W["full"], 250, 32
-    langs = [("TypeScript", 7, PAL["lime"]), ("PHP", 5, PAL["pink"]),
-             ("Python", 2, PAL["orange"]), ("Java", 2, PAL["teal"])]
+    # share of top-4 language repos (7/5/2/2 of 16)
+    langs = [("TypeScript", 44, PAL["lime"]), ("PHP", 31, PAL["pink"]),
+             ("Python", 13, PAL["orange"]), ("Java", 12, PAL["teal"])]
     total = sum(n for _, n, _ in langs)
     b = anim(label(P, P + 14, "Top language · by public repos", PAL["lime"]))
     b += anim(text(P - 4, 140, "TypeScript", 88, PAL["paper"], 800))
-    b += anim(text(P + tw("TypeScript", 88, 800) + 14, 140, "7 repos", 36, PAL["lime"], 800), "pop")
+    b += anim(text(P + tw("TypeScript", 88, 800) + 14, 140, "44%", 40, PAL["lime"], 800), "pop")
     by, bw, bh = h - 92, w - P * 2, 22
     cid = uid("lb")
     x, segs = 0, ""
@@ -407,12 +408,12 @@ def languages():
     lx = P
     for name, n, col in langs:
         c = sq(0, -12, 12, 12, 4, col) + text(20, 0, name, 14, PAL["paper"], 700)
-        c += text(20 + tw(name, 14, 700) + 6, 0, f"{n}", 11.5, "#F1ECFF", mono=True)
+        c += text(20 + tw(name, 14, 700) + 6, 0, f"{n}%", 11.5, "#F1ECFF", mono=True)
         b += anim(c, "rise", lx, by + bh + 34)
-        lx += 20 + tw(name, 14, 700) + 6 + tw(str(n), 11.5, mono=True) + 30
+        lx += 20 + tw(name, 14, 700) + 6 + tw(f"{n}%", 11.5, mono=True) + 30
     decor = (deco(blob(w - 120, 40, 170, PAL["blue"], 0.8), "fade", 0) +
              deco(f'<circle cx="{w-90}" cy="20" r="84" fill="{PAL["pink"]}"/>', "pop", 0.2, True) +
-             deco(capsule(w - 215, 100, 130, 40, -24, PAL["lime"]), "spin", 0.35) +
+             deco(capsule(w - 150, 62, 110, 34, -24, PAL["lime"]), "spin", 0.35) +
              deco(dots(w - 340, 30, 6, 3, 14, PAL["paper"], 2, 0.4), "fade", 0.4) +
              grain(w, h, 0.07))
     card("languages.svg", w, h, b, "Top language: TypeScript", PAL["violet"], decor=decor)
